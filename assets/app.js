@@ -115,6 +115,7 @@
       catRate: catRate, catBig: !!cat.big,
       grade: pick(SS_GRADES, $('ssGrade').value), ssSale: fnum($('ssType'), 3),
       st11: fnum($('st11'), 13), st11Vat: $('st11Vat').value, st11Flag: !$('st11Confirmed').checked,
+      tip: num($('tip')), eatsPg: fnum($('eatsPg'), 3),
       tierBaemin: pick(TIERS, $('tierBaemin').value), tierEats: pick(TIERS, $('tierEats').value),
       pg: pick(PG_GRADES, $('pg').value), eatsFree: $('eatsFree').checked
     };
@@ -130,6 +131,7 @@
     var pb = Math.round(ctx.dfeeBaemin * VAT);
     var pe = Math.round(ctx.dfeeEats * VAT);
     var pg = ctx.pg.rate;
+    var epg = ctx.eatsPg;
 
     return [
       {
@@ -206,7 +208,7 @@
       },
       {
         id: 'baemin_store', group: 'delivery', sub: 'delivery', name: '가게배달', mode: '직접 배달 · 대행사 · 6.8%',
-        rate: (6.8 + pg) * VAT / 100, shipRate: 0, deliveryCost: ctx.agent,
+        rate: (6.8 + pg) * VAT / 100, shipRate: 0, deliveryCost: ctx.agent, tipRevenue: ctx.tip,
         fees: function (price) {
           return [
             ['중개이용료 6.8% + 부가세', Math.round(price * 6.8 * VAT / 100)],
@@ -217,7 +219,7 @@
         fixedAt: function () { return 0; },
         fixedBasis: function () { return '월 고정 이용료 없음.'; },
         notes: ['대행료 ' + won(ctx.agent) + '원(기본값은 가정치, 부가세 포함 여부는 업체마다 다름)을 비용으로 뺐습니다. 직접 배달이면 0으로 바꾸세요.',
-                '가게배달은 고객이 내는 배달팁을 사장님이 직접 정하고, 그 돈은 매출로 잡힙니다(위 계산에는 넣지 않았습니다).'],
+                '가게배달은 고객이 내는 배달팁을 사장님이 직접 정하고, 그 돈은 매출로 잡힙니다 — 위 ‘고객 부담 배달팁’에 넣은 금액을 수입에 더했습니다.'],
         flags: []
       },
       {
@@ -237,29 +239,29 @@
       },
       {
         id: 'eats_delivery', group: 'delivery', sub: 'delivery', name: '쿠팡이츠 배달', mode: '쿠팡이츠 배달 · ' + ctx.tierEats.label,
-        rate: (ctx.tierEats.fee + 3) * VAT / 100, shipRate: 0, deliveryCost: pe,
+        rate: (ctx.tierEats.fee + epg) * VAT / 100, shipRate: 0, deliveryCost: pe,
         fees: function (price) {
           return [
             ['중개이용료 ' + ctx.tierEats.fee + '% + 부가세', Math.round(price * ctx.tierEats.fee * VAT / 100)],
-            ['결제대행사 수수료 3% + 부가세', Math.round(price * 3 * VAT / 100)]
+            ['결제대행사 수수료 ' + epg + '% + 부가세', Math.round(price * epg * VAT / 100)]
           ];
         },
         need: 0,
         fixedAt: function () { return 0; },
         fixedBasis: function () { return '월 고정 이용료는 공개되어 있지 않습니다.'; },
-        notes: ['쿠팡이츠는 결제대행사 수수료 3%(별도)가 중개이용료와 따로 붙습니다. 영세·중소 가맹점은 우대 요율이 적용되고 차액이 환급됩니다.',
+        notes: ['쿠팡이츠는 결제대행사 수수료(기본 3%, 별도)가 중개이용료와 따로 붙습니다. 영세·중소 가맹점은 우대 요율이 적용되고 차액이 환급되니, 실제 적용 요율을 확인해 입력하세요.',
                 '정산은 1구간 요율로 먼저 되고, 월 마감 뒤 실제 구간과의 차액을 환급합니다.',
                 '주문금액은 할인 전 판매가 기준이며, 사장님 부담 배달비 ' + won(pe) + '원을 비용으로 뺐습니다.'],
         flags: []
       },
       {
         id: 'eats_pickup', group: 'delivery', sub: 'pickup', name: '쿠팡이츠 포장', mode: '포장 주문 · ' + (ctx.eatsFree ? '전통시장·영세 면제 적용' : '6.8%'),
-        rate: ((ctx.eatsFree ? 0 : 6.8) + 3) * VAT / 100, shipRate: 0, deliveryCost: 0,
+        rate: ((ctx.eatsFree ? 0 : 6.8) + epg) * VAT / 100, shipRate: 0, deliveryCost: 0,
         fees: function (price) {
           return [
             [(ctx.eatsFree ? '중개이용료 면제(프로모션)' : '중개이용료 6.8% + 부가세'),
              ctx.eatsFree ? 0 : Math.round(price * 6.8 * VAT / 100)],
-            ['결제대행사 수수료 3% + 부가세', Math.round(price * 3 * VAT / 100)]
+            ['결제대행사 수수료 ' + epg + '% + 부가세', Math.round(price * epg * VAT / 100)]
           ];
         },
         need: 0,
@@ -275,7 +277,7 @@
   /* ── 한 채널 계산 ── */
   function evaluate(ch, ctx) {
     var p = ctx.price;
-    var gross = p + (ch.group === 'market' ? ctx.ship : 0);
+    var gross = p + (ch.group === 'market' ? ctx.ship : 0) + (ch.tipRevenue || 0);
     var lines = ch.fees(p).filter(function (l) { return l[1] !== 0; });
     var feeTotal = lines.reduce(function (s, l) { return s + l[1]; }, 0);
     var platformFixed = ch.fixedAt(ctx.units, p);
@@ -293,27 +295,59 @@
 
   /* ── 역산: 목표 실수령을 만드는 판매가 (플랫폼 고정비 조건은 가격에 따라 달라지므로 반복 계산) ── */
   function solvePrice(ch, ctx) {
-    var goal = ctx.goal, cost = ctx.cost;
-    var shipRevenue = ch.group === 'market' ? ctx.ship * (1 - (ch.shipRate || 0)) : 0;
+    var goal = ctx.goal, cost = ctx.cost, units = ctx.units;
+    var shipRevenue = ch.group === 'market' ? ctx.ship * (1 - (ch.shipRate || 0)) : (ch.tipRevenue || 0);
     var denom = 1 - (ch.rate || 0);
     if (!(denom > 0.01)) return null;
-    var p = ctx.price;
-    for (var i = 0; i < 6; i++) {
-      var fixedPer = ctx.units > 0 ? (ch.fixedAt(ctx.units, p) + ctx.fixed) / ctx.units : 0;
-      var next = (goal + cost + ch.deliveryCost + fixedPer - shipRevenue) / denom;
-      if (!isFinite(next) || next < 0) return null;
-      next = ceil100(next);
-      if (Math.abs(next - p) < 1) { p = next; break; }
-      p = next;
+
+    function netAt(price) {
+      var gross = price + (ch.group === 'market' ? ctx.ship : 0) + (ch.tipRevenue || 0);
+      var fee = ch.fees(price).reduce(function (s, l) { return s + l[1]; }, 0);
+      var fixedPer = units > 0 ? (ch.fixedAt(units, price) + ctx.fixed) / units : 0;
+      return gross - fee - ch.deliveryCost - cost - fixedPer;
     }
-    return ceil100(p);
+    function solveWith(platformFixed) {
+      var fixedPer = units > 0 ? (platformFixed + ctx.fixed) / units : 0;
+      var p = (goal + cost + ch.deliveryCost + fixedPer - shipRevenue) / denom;
+      return isFinite(p) && p >= 0 ? ceil100(p) : null;
+    }
+
+    // (1) 플랫폼 이용료가 붙지 않는 경우와 붙는 경우의 판매가를 각각 구하고,
+    //     실제 그 가격에서 목표를 만족하는 더 낮은 쪽을 고른다(경계값 오차 방지).
+    var cands = [];
+    var pNo = solveWith(0);
+    if (pNo !== null) cands.push(pNo);
+    if (ch.need) {
+      var pYes = solveWith(55000);   // 쿠팡 판매자서비스이용료가 붙는 경우
+      if (pYes !== null) cands.push(pYes);
+    }
+    if (!cands.length) return null;
+    cands.sort(function (a, b) { return a - b; });
+    for (var i = 0; i < cands.length; i++) {
+      if (netAt(cands[i]) >= goal - 1) return cands[i];
+    }
+    return cands[cands.length - 1];
   }
 
   /* ── 손익분기: 판매량이 임계점을 넘으면 플랫폼 고정비가 붙는 구조까지 반영 ── */
   function breakEven(res, ctx) {
     if (res.contrib <= 0) return { units: null, why: 'loss' };
-    if (res.fixed <= 0) return { units: null, why: 'none' };
-    return { units: Math.max(1, Math.ceil(res.fixed / res.contrib)), why: 'ok' };
+    var monthly = ctx.fixed;
+    var units = Math.max(1, Math.ceil(monthly / res.contrib));
+    var out = { units: units, why: monthly > 0 ? 'ok' : 'none' };
+    // 조건부 플랫폼 이용료(쿠팡)로 생기는 적자 구간을 계산해 둔다
+    if (res.ch.need && ctx.price > 0) {
+      var start = Math.ceil(res.ch.need / ctx.price);
+      var fixedFee = res.ch.fixedAt(start, ctx.price);
+      if (fixedFee > 0) {
+        var recover = Math.ceil((monthly + fixedFee) / res.contrib);
+        if (recover > start && start > units) {
+          out.gap = [start, recover - 1];
+          out.recover = recover;
+        }
+      }
+    }
+    return out;
   }
 
   var ctxNow = null;
@@ -324,8 +358,9 @@
     var base = res.gross || 1;
     var feeW = Math.max(0, Math.min(100, pct(res.feeTotal, base)));
     var costW = Math.max(0, Math.min(100 - feeW, pct(ctx.cost, base)));
-    var fixW = Math.max(0, Math.min(100 - feeW - costW, pct(res.fixedPer, base)));
-    var netW = Math.max(0, 100 - feeW - costW - fixW);
+    var delW = Math.max(0, Math.min(100 - feeW - costW, pct(res.deliveryCost, base)));
+    var fixW = Math.max(0, Math.min(100 - feeW - costW - delW, pct(res.fixedPer, base)));
+    var netW = Math.max(0, 100 - feeW - costW - delW - fixW);
     var good = res.net > 0;
 
     var brk = res.lines.map(function (l) {
@@ -348,13 +383,15 @@
         '<p class="net' + (good ? '' : ' neg') + '">' + won(res.net) + '<small>원</small></p>' +
         '<p class="margin">예상 판매이익 <b>' + res.rate.toFixed(1) + '%</b> <span class="hint-inline">(총수입 대비)</span> · 수수료 ' + won(res.feeTotal) + '원' +
           (res.fixedPer > 0 ? ' · 고정비 몫 ' + won(res.fixedPer) + '원' : '') + '</p>' +
-        '<div class="bar" role="img" aria-label="총수입 ' + won(res.gross) + '원 중 수수료 ' + feeW.toFixed(0) + '%, 원가 ' + costW.toFixed(0) + '%, 고정비 ' + fixW.toFixed(0) + '%, 남는 돈 ' + netW.toFixed(0) + '%">' +
+        '<div class="bar" role="img" aria-label="총수입 ' + won(res.gross) + '원 중 수수료 ' + feeW.toFixed(0) + '%, 원가 ' + costW.toFixed(0) + '%, 배달비 ' + delW.toFixed(0) + '%, 고정비 ' + fixW.toFixed(0) + '%, 남는 돈 ' + netW.toFixed(0) + '%">' +
           '<span class="b-fee" style="width:' + feeW.toFixed(1) + '%"></span>' +
           '<span class="b-cost" style="width:' + costW.toFixed(1) + '%"></span>' +
+          '<span class="b-del" style="width:' + delW.toFixed(1) + '%"></span>' +
           '<span class="b-fix" style="width:' + fixW.toFixed(1) + '%"></span>' +
           '<span class="b-net" style="width:' + netW.toFixed(1) + '%"></span>' +
         '</div>' +
         '<div class="legend"><span><i style="background:#c8503f"></i>수수료</span><span><i style="background:#c9a227"></i>원가</span>' +
+          (res.deliveryCost > 0 ? '<span><i style="background:#7a6bc9"></i>배달비</span>' : '') +
           '<span><i style="background:#8e8e8e"></i>고정비</span><span><i style="background:#1c6b4d"></i>남는 돈</span></div>' +
         '<details><summary>수수료 내역 보기</summary><dl class="brk">' + brk + '</dl>' +
           '<p class="note">' + esc(res.fixedBasis) + '</p>' +
@@ -445,6 +482,7 @@
       if (be.why === 'loss') cell = '<span class="down">달성 불가(건당 적자)</span>';
       else if (be.why === 'none') cell = '고정비 없음';
       else cell = '<span class="up">' + won(be.units) + '건</span>';
+      if (be.gap) cell += '<br><span class="micro">이용료가 붙는 ' + won(be.gap[0]) + '~' + won(be.gap[1]) + '건은 적자, ' + won(be.recover) + '건부터 흑자</span>';
       return '<tr><td class="ch">' + esc(r.ch.name) + '</td>' +
         '<td' + (r.contrib > 0 ? '' : ' class="down"') + '>' + won(r.contrib) + '원</td>' +
         '<td>' + won(r.fixed) + '원</td>' +
@@ -500,6 +538,8 @@
     $('ssType').value = defaults.ssType;
     $('st11').value = defaults.st11;
     $('st11Vat').value = defaults.st11Vat;
+    $('eatsPg').value = '3';
+    $('tip').value = '0';
     $('eatsFree').checked = defaults.eatsFree;
 
     /* 쿠팡 직접 입력 칸 */
@@ -517,7 +557,10 @@
       render();
     });
     $('coupgCustom').addEventListener('input', render);
-    ['ssGrade', 'ssType', 'st11Vat', 'pg'].forEach(function (id) { $(id).addEventListener('change', render); });
+    ['ssGrade', 'ssType', 'pg'].forEach(function (id) { $(id).addEventListener('change', render); });
+    $('st11Vat').addEventListener('change', function () { $('st11Confirmed').checked = false; render(); });
+    $('tip').addEventListener('input', render);
+    $('eatsPg').addEventListener('input', render);
     $('eatsFree').addEventListener('change', render);
     $('st11Confirmed').addEventListener('change', render);
     $('tierBaemin').addEventListener('change', function () {
@@ -530,7 +573,7 @@
       $('dfeeEats').value = t.delivery.toLocaleString('ko-KR');
       render();
     });
-    $('st11').addEventListener('input', function () { st11Touched = true; render(); });
+    $('st11').addEventListener('input', function () { st11Touched = true; $('st11Confirmed').checked = false; render(); });
 
     ['price', 'cost', 'ship', 'dfeeBaemin', 'dfeeEats', 'agent', 'units', 'fixed', 'goal'].forEach(function (id) {
       $(id).addEventListener('input', function () {
@@ -562,6 +605,8 @@
       $('eatsFree').checked = false;
       st11Touched = false;
       $('st11Confirmed').checked = false;
+      $('eatsPg').value = '3';
+      $('tip').value = '0';
       $('fldCustom').hidden = true;
       render();
     });
@@ -585,6 +630,8 @@
       st11Touched = true;
       $('st11').value = '10';
       $('st11Vat').value = 'in';
+      $('eatsPg').value = '3';
+      $('tip').value = '0';
       $('fldCustom').hidden = true;
       render();
     });

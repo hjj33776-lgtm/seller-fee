@@ -18,7 +18,7 @@
 <meta name="twitter:description" content="쿠팡·스마트스토어·11번가·배민·쿠팡이츠 실수령액 비교. 무료, 설치·가입 없음.">
 <meta name="theme-color" content="#0f3d2e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f3d2e'/%3E%3Cpath d='M9 21V11h6.5a3.5 3.5 0 0 1 0 7H12' fill='none' stroke='%23e9f3ec' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/app.css?v=20261215f">
+<link rel="stylesheet" href="assets/app.css?v=20261215g">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -150,6 +150,18 @@
             <label class="fld">
               <span class="lb">가게배달 대행료 <span class="tag">가정값 · 직접 배달이면 0</span></span>
               <span class="money"><input id="agent" inputmode="numeric" value="3000"><i>원</i></span>
+            </label>
+
+            <label class="fld">
+              <span class="lb">고객 부담 배달팁 <span class="tag">가게배달 매출</span></span>
+              <span class="money"><input id="tip" inputmode="numeric" value="0"><i>원</i></span>
+              <small class="hint">가게배달은 고객이 낸 배달팁이 사장님 매출로 잡힙니다. 안 받으면 0. (배민배달·쿠팡이츠 배달팁은 매출에 잡히지 않아 넣지 않습니다.)</small>
+            </label>
+
+            <label class="fld">
+              <span class="lb">쿠팡이츠 결제대행 수수료율 <span class="tag">기본 3%</span></span>
+              <span class="money"><input id="eatsPg" inputmode="decimal" value="3"><i>%</i></span>
+              <small class="hint">영세·중소 가맹점은 우대 요율이 적용되고 차액이 환급됩니다. 사장님 포털에서 실제 적용 요율을 확인해 넣으세요. (부가세 별도)</small>
             </label>
 
             <label class="fld">
@@ -294,6 +306,6 @@
   <p class="micro center">© 2026 Pickteller · 요율 확인일 2026-12-15</p>
 </footer>
 
-<script src="assets/app.js?v=20261215f"></script>
+<script src="assets/app.js?v=20261215g"></script>
 </body>
 </html>

@@ -161,6 +161,7 @@ select{
 .bar span{display:block;height:100%}
 .bar .b-fee{background:#c8503f}
 .bar .b-cost{background:#c9a227}
+.bar .b-del{background:#7a6bc9}
 .bar .b-fix{background:#8e8e8e}
 .bar .b-net{background:var(--green-2)}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--mute);margin:0 0 8px}
