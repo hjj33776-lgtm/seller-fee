@@ -5,23 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QA fit — seller</title>
 <style>
-  body{margin:0;background:#222;font:12px system-ui;color:#fff}
-  .row{display:flex;gap:14px;padding:10px;align-items:flex-start}
-  iframe{border:0;background:#fff;display:block}
-  .w390{width:390px;height:2400px}
-  .w320{width:320px;height:2400px}
-  .w1440{width:1440px;height:1200px;transform:scale(.55);transform-origin:0 0;margin-bottom:-540px}
+  body{margin:0;background:#ddd;font:12px system-ui}
+  iframe{border:0;background:#fff;display:block;margin:0 0 12px}
+  #f320{width:320px;height:2250px}
+  #f390{width:390px;height:2250px}
+  #f1440{width:1440px;height:2400px;transform:scale(.62);transform-origin:0 0;margin-bottom:-900px}
 </style>
 </head>
 <body>
-<div class="row">
-  <iframe id="f1440" class="w1440" src="../seller-fee/"></iframe>
-  <div style="display:flex;flex-direction:column;gap:14px">
-    <iframe id="f390" class="w390" src="../seller-fee/"></iframe>
-  </div>
-  <div style="display:flex;flex-direction:column;gap:14px">
-    <iframe id="f320" class="w320" src="../seller-fee/"></iframe>
-  </div>
-</div>
+<iframe id="f320" src="../seller-fee/"></iframe>
+<iframe id="f390" src="../seller-fee/"></iframe>
+<iframe id="f1440" src="../seller-fee/"></iframe>
 </body>
 </html>
