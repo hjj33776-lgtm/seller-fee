@@ -393,9 +393,9 @@
           '<span class="b-fix" style="width:' + fixW.toFixed(1) + '%"></span>' +
           '<span class="b-net" style="width:' + netW.toFixed(1) + '%"></span>' +
         '</div>' +
-        '<div class="legend"><span><i style="background:#c8503f"></i>수수료</span><span><i style="background:#c9a227"></i>원가</span>' +
-          (res.deliveryCost > 0 ? '<span><i style="background:#7a6bc9"></i>배달비</span>' : '') +
-          '<span><i style="background:#8e8e8e"></i>고정비</span><span><i style="background:#1c6b4d"></i>남는 돈</span></div>' +
+        '<div class="legend"><span><i style="background:#D2735C"></i>수수료</span><span><i style="background:#D8AE5C"></i>원가</span>' +
+          (res.deliveryCost > 0 ? '<span><i style="background:#8C93C9"></i>배달비</span>' : '') +
+          '<span><i style="background:#A6B0AA"></i>고정비</span><span><i style="background:#1A7554"></i>남는 돈</span></div>' +
         '<details><summary>수수료 내역 보기</summary><dl class="brk">' + brk + '</dl>' +
           '<p class="note">' + esc(res.fixedBasis) + '</p>' +
           ch.notes.map(function (n) { return '<p class="note">' + n + '</p>'; }).join('') +
