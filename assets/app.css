@@ -534,3 +534,12 @@ select:focus{outline:0;border-color:var(--green-2);box-shadow:0 0 0 4px rgba(26,
   .pf-family{display:none}
   .foot-legal,.foot-base{color:#444}
 }
+
+/* 좁은 화면: 상단 내비는 숨기고 브랜드·인쇄만 (본문 섹션으로 이동) */
+@media (max-width:620px){
+  .nav{display:none}
+  .top-in{justify-content:space-between;gap:10px}
+  .brand .brand-txt .word{font-size:17px}
+  .btn.sm.no-print{margin-left:auto}
+  .hero{padding-top:30px}
+}
