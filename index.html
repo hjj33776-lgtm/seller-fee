@@ -18,7 +18,7 @@
 <meta name="twitter:description" content="쿠팡·스마트스토어·11번가·배민·쿠팡이츠 실수령액 비교. 무료, 설치·가입 없음.">
 <meta name="theme-color" content="#0f3d2e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f3d2e'/%3E%3Cpath d='M9 21V11h6.5a3.5 3.5 0 0 1 0 7H12' fill='none' stroke='%23e9f3ec' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/app.css?v=20261215e">
+<link rel="stylesheet" href="assets/app.css?v=20261215f">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -82,7 +82,7 @@
         <label class="fld">
           <span class="lb">쿠팡 카테고리</span>
           <select id="coupgCat"></select>
-          <small class="hint">쿠팡 판매수수료는 카테고리로 정해집니다. 정확한 세부 요율은 Wing 상품 등록 화면에서 확인하세요.</small>
+          <small class="hint">여기 값은 대분류 기본 요율입니다. 소분류는 더 낮거나 높습니다(예: 모니터 4.5%, 수납·청소·공구 10.8%). 내 상품 요율은 Wing 상품 등록 화면에서 확인하세요.</small>
         </label>
 
         <details class="adv" id="adv">
@@ -193,6 +193,7 @@
   <section class="out" id="results">
     <div class="wrap">
       <h2 class="sec-t">온라인 마켓 <span class="sec-s">상품 1건을 팔았을 때 · 카드 숫자는 원가·수수료·고정비를 빼고 남는 예상 이익(세전)</span></h2>
+      <p class="sec-note">카드의 숫자는 부가세·소득세를 빼지 않은 세전 예상 이익입니다. 정산 통장에 들어오는 금액과는 다릅니다.</p>
       <div class="cards" id="cardsMarket"></div>
 
       <h2 class="sec-t">배달 · 포장 <span class="sec-s">주문 1건을 받았을 때 · 배달비와 결제정산수수료까지 빼고 남는 예상 이익</span></h2>
@@ -293,6 +294,6 @@
   <p class="micro center">© 2026 Pickteller · 요율 확인일 2026-12-15</p>
 </footer>
 
-<script src="assets/app.js?v=20261215e"></script>
+<script src="assets/app.js?v=20261215f"></script>
 </body>
 </html>

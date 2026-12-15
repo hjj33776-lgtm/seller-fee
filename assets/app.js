@@ -311,23 +311,9 @@
 
   /* ── 손익분기: 판매량이 임계점을 넘으면 플랫폼 고정비가 붙는 구조까지 반영 ── */
   function breakEven(res, ctx) {
-    var contrib = res.contrib;
-    var monthly = ctx.fixed;
-    if (contrib <= 0) return { units: null, why: 'loss' };
-    var n = monthly > 0 ? Math.ceil(monthly / contrib) : 1;
-    var guard = 0;
-    while (guard++ < 8) {
-      var fixed = res.ch.fixedAt(n, ctx.price) + monthly;
-      if (fixed === 0) return { units: 1, why: 'none' };
-      var need = contrib > 0 ? Math.ceil(fixed / contrib) : null;
-      if (need === null) return { units: null, why: 'loss' };
-      if (need <= n) {
-        if (need < 1) need = 1;
-        return { units: need, why: 'ok' };
-      }
-      n = need;
-    }
-    return { units: n, why: 'ok' };
+    if (res.contrib <= 0) return { units: null, why: 'loss' };
+    if (res.fixed <= 0) return { units: null, why: 'none' };
+    return { units: Math.max(1, Math.ceil(res.fixed / res.contrib)), why: 'ok' };
   }
 
   var ctxNow = null;
@@ -351,11 +337,12 @@
     brk += '<div><dt>예상 이익(세전)</dt><dd>' + won(res.net) + '원</dd></div>';
 
     var flags = (ch.flags || []).map(function (f) { return '<span class="badge warn">' + esc(f) + '</span>'; }).join('');
+    var bestLabel = ch.sub === 'delivery' ? '배달 중 최고' : (ch.sub === 'pickup' ? '포장 중 최고' : '마켓 중 최고');
 
     return '' +
       '<article class="card' + (best ? ' best' : '') + '">' +
         '<div class="card-h"><h3>' + esc(ch.name) + '</h3>' +
-          (best ? '<span class="badge best">현재 조건 최고</span>' : '') + flags +
+          (best ? '<span class="badge best">' + bestLabel + '</span>' : '') + flags +
         '</div>' +
         '<p class="mode">' + esc(ch.mode) + '</p>' +
         '<p class="net' + (good ? '' : ' neg') + '">' + won(res.net) + '<small>원</small></p>' +
@@ -470,7 +457,16 @@
       var needUnits = Math.ceil(cp.ch.need / ctx.price);
       cumNote = ' 쿠팡 판매자서비스이용료(월 55,000원)는 배송비 제외 월 매출 ' + won(cp.ch.need) + '원 이상일 때만 붙습니다 — 이 가격이면 월 ' + won(needUnits) + '건부터입니다.';
     }
-    $('beNote').textContent = '이번 달 ' + won(ctx.units) + '건을 판다고 가정했습니다. 플랫폼 고정 이용료는 판매량에 따라 조건이 달라지므로, 손익분기를 구할 때 그 조건을 다시 계산합니다.' + cumNote;
+
+    var cumNote = '';
+    var cp = res.filter(function (r) { return r.ch.id === 'coupang'; })[0];
+    if (cp && ctx.units > 0 && ctx.price > 0) {
+      var needUnits = Math.ceil(cp.ch.need / ctx.price);
+      cumNote = cp.platformFixed > 0
+        ? ' 쿠팡 판매자서비스이용료(월 55,000원)는 배송비 제외 월 매출 ' + won(cp.ch.need) + '원 이상일 때만 붙습니다(이 가격이면 월 ' + won(needUnits) + '건부터). 그보다 적게 팔면 이용료가 붙지 않아, 표의 쿠팡 건수는 보수적인 값입니다.'
+        : ' 쿠팡 판매자서비스이용료는 배송비 제외 월 매출 ' + won(cp.ch.need) + '원 이상일 때만 붙습니다 — 이 가격이면 월 ' + won(needUnits) + '건부터입니다.';
+    }
+    $('beNote').textContent = '이번 달 ' + won(ctx.units) + '건을 판다고 가정했습니다. 월 고정비는 모든 채널에 똑같이 넣었고, 플랫폼 고정 이용료는 지금 판매량 기준으로 반영했습니다.' + cumNote;
 
     /* 출처 */
     $('srcTbl').querySelector('tbody').innerHTML = SOURCES.map(function (s) {
