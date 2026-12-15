@@ -397,6 +397,7 @@
   /* ───────── 초기화 ───────── */
   function fillSelect(id, items, value, labelFn, valueFn) {
     var el = $(id);
+    labelFn = labelFn || function (it) { return it.label; };
     el.innerHTML = items.map(function (it) {
       var v = valueFn ? valueFn(it) : it.key;
       return '<option value="' + esc(v) + '"' + (v === value ? ' selected' : '') + '>' + esc(labelFn(it)) + '</option>';
@@ -415,7 +416,14 @@
     });
   }
 
+  function fmtMoney(id) {
+    var el = $(id);
+    var digits = el.value.replace(/[^0-9]/g, '');
+    el.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+  }
+
   function init() {
+    ['price', 'cost', 'ship', 'dfee', 'agent', 'units', 'fixed', 'goal'].forEach(fmtMoney);
     fillSelect('coupgCat', COUPANG_CATS, defaults.coupgCat);
     fillSelect('ssGrade', SS_GRADES, defaults.ssGrade);
     fillSelect('tier', TIERS, defaults.tier);
