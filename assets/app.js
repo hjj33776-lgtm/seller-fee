@@ -48,32 +48,32 @@
   ];
 
   var SOURCES = [
-    ['쿠팡', '판매수수료', '카테고리별 4~10.9%', '별도',
+    { p: '쿠팡', item: '판매수수료', rate: '카테고리별 4~10.9%', vat: '별도', links: [
       ['https://marketplace.coupang.com/information-center/almyeon-alsurog-deo-joheun-kupang-susuryo-2', '쿠팡 수수료 안내'],
-      ['https://cloud.mkt.coupang.com/Fee-Table', '카테고리별 표']],
-    ['쿠팡', '배송비 수수료', '배송비의 3%', '별도',
-      ['https://helpseller.coupangcorp.com/hc/ko/articles/360023048413', 'Wing 판매자 도움말']],
-    ['쿠팡', '판매자서비스이용료', '월 55,000원 (배송비 제외 월 매출 100만원 이상, 가전·컴퓨터·디지털 500만원)', '포함',
-      ['https://marketplace.coupang.com/information-center/almyeon-alsurog-deo-joheun-kupang-susuryo-2', '쿠팡 수수료 안내']],
-    ['스마트스토어', 'Npay 수수료', '영세 1.947% ~ 일반 3.630%', '포함',
-      ['https://help.sell.smartstore.naver.com/faq/content.help?faqId=5004', 'Npay 수수료 기준']],
-    ['스마트스토어', '판매수수료', '표기 2.73%(부가세 별도) = 정산 3% / 판매자 마케팅 0.91% = 1%', '표기 별도·정산 포함',
-      ['https://help.sell.smartstore.naver.com/faq/content.help?faqId=15759', '판매수수료 정산 기준']],
-    ['11번가', '판매수수료', '카테고리별 (공개 자료 7~13%, 도서 15%) — 정확한 값은 셀러오피스 공지', '자료마다 표기 다름',
+      ['https://cloud.mkt.coupang.com/Fee-Table', '카테고리별 표']] },
+    { p: '쿠팡', item: '배송비 수수료', rate: '배송비의 3%', vat: '별도', links: [
+      ['https://helpseller.coupangcorp.com/hc/ko/articles/360023048413', 'Wing 판매자 도움말']] },
+    { p: '쿠팡', item: '판매자서비스이용료', rate: '월 55,000원 (배송비 제외 월 매출 100만원 이상, 가전·컴퓨터·디지털 500만원)', vat: '포함', links: [
+      ['https://marketplace.coupang.com/information-center/almyeon-alsurog-deo-joheun-kupang-susuryo-2', '쿠팡 수수료 안내']] },
+    { p: '스마트스토어', item: 'Npay 수수료', rate: '영세 1.947% ~ 일반 3.630%', vat: '포함', links: [
+      ['https://help.sell.smartstore.naver.com/faq/content.help?faqId=5004', 'Npay 수수료 기준']] },
+    { p: '스마트스토어', item: '판매수수료', rate: '표기 2.73%(부가세 별도) = 정산 3% / 판매자 마케팅 0.91% = 1%', vat: '표기 별도·정산 포함', links: [
+      ['https://help.sell.smartstore.naver.com/faq/content.help?faqId=15759', '판매수수료 정산 기준']] },
+    { p: '11번가', item: '판매수수료', rate: '카테고리별 (공개 자료 7~13%, 도서 15%) — 정확한 값은 셀러오피스 공지', vat: '자료마다 표기 다름', links: [
       ['https://cs.11st.co.kr/page/seller', '11번가 판매자 고객센터'],
-      ['https://www.11st.co.kr/annc/AnncMainPreview.tmall?anncCd=05', '판매이용약관']],
-    ['배달의민족', '배민배달 중개이용료', '7.8% (상생 요금제 2.0~7.8%)', '별도',
-      ['https://ceo.baemin.com/guide/12699', '배민배달의 이해']],
-    ['배달의민족', '가게배달·픽업 중개이용료', '6.8%', '별도',
-      ['https://ceo.baemin.com/guide/G52001', '가게배달의 이해']],
-    ['배달의민족', '사장님 부담 배달비', '건당 1,900~3,400원 (구간별, 지역 할인 전)', '별도',
-      ['https://ceo.baemin.com/guide/13419', '상생 요금제 배달비']],
-    ['쿠팡이츠', '중개이용료', '7.8% (상생 요금제 2.0~7.8%)', '별도',
-      ['https://partners.coupangeats.com/onboarding/', '쿠팡이츠 입점 안내']],
-    ['쿠팡이츠', '결제대행사 수수료', '주문금액의 3%', '별도',
-      ['https://store.coupangeats.com/merchant/app/fee', '서비스 이용요금']],
-    ['쿠팡이츠', '포장 중개이용료', '6.8% (2026-04-01부터, 전통시장·영세 매장 예외)', '별도',
-      ['https://news.coupang.com/archives/59590/', '쿠팡 뉴스룸']]
+      ['https://www.11st.co.kr/annc/AnncMainPreview.tmall?anncCd=05', '판매이용약관']] },
+    { p: '배달의민족', item: '배민배달 중개이용료', rate: '7.8% (상생 요금제 2.0~7.8%)', vat: '별도', links: [
+      ['https://ceo.baemin.com/guide/12699', '배민배달의 이해']] },
+    { p: '배달의민족', item: '가게배달·픽업 중개이용료', rate: '6.8%', vat: '별도', links: [
+      ['https://ceo.baemin.com/guide/G52001', '가게배달의 이해']] },
+    { p: '배달의민족', item: '사장님 부담 배달비', rate: '건당 1,900~3,400원 (구간별, 지역 할인 전)', vat: '별도', links: [
+      ['https://ceo.baemin.com/guide/13419', '상생 요금제 배달비']] },
+    { p: '쿠팡이츠', item: '중개이용료', rate: '7.8% (상생 요금제 2.0~7.8%)', vat: '별도', links: [
+      ['https://partners.coupangeats.com/onboarding/', '쿠팡이츠 입점 안내']] },
+    { p: '쿠팡이츠', item: '결제대행사 수수료', rate: '주문금액의 3%', vat: '별도', links: [
+      ['https://store.coupangeats.com/merchant/app/fee', '서비스 이용요금']] },
+    { p: '쿠팡이츠', item: '포장 중개이용료', rate: '6.8% (2026-04-01부터, 전통시장·영세 매장 예외)', vat: '별도', links: [
+      ['https://news.coupang.com/archives/59590/', '쿠팡 뉴스룸']] }
   ];
 
   /* ───────── helpers ───────── */
@@ -368,7 +368,7 @@
       return '<tr><td class="ch">' + esc(r.ch.name) + '<br><span class="micro">' + esc(r.ch.mode) + '</span></td>' +
         '<td class="up">' + won(need) + '원</td>' +
         '<td>−' + won(fee) + '원</td>' +
-        '<td>' + won(net) + '원' + (diff !== 0 ? '<br><span class="micro">지금 가격 대비 ' + (diff > 0 ? '+' : '') + won(diff) + '원</span>' : '') + '</td></tr>';
+        '<td>' + won(net) + '원' + (Math.abs(diff) >= 100 ? '<br><span class="micro">지금보다 ' + won(Math.abs(diff)) + '원 ' + (diff > 0 ? '높게' : '낮게') + '</span>' : '') + '</td></tr>';
     }).join('');
 
     /* 손익분기 */
@@ -386,11 +386,11 @@
     /* 요율 출처 */
     var sb = $('srcTbl').querySelector('tbody');
     sb.innerHTML = SOURCES.map(function (s) {
-      var links = s[4].map(function (l) {
+      var links = s.links.map(function (l) {
         return '<a href="' + esc(l[0]) + '" target="_blank" rel="noopener">' + esc(l[1]) + '</a>';
       }).join(' · ');
-      return '<tr><td class="ch">' + esc(s[0]) + '</td><td>' + esc(s[1]) + '</td><td>' + esc(s[2]) + '</td>' +
-        '<td>' + esc(s[3]) + '</td><td>' + links + '</td><td>2026-12-15</td></tr>';
+      return '<tr><td class="ch">' + esc(s.p) + '</td><td>' + esc(s.item) + '</td><td>' + esc(s.rate) + '</td>' +
+        '<td>' + esc(s.vat) + '</td><td>' + links + '</td><td>' + CONFIRMED + '</td></tr>';
     }).join('');
   }
 
