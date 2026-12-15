@@ -333,18 +333,21 @@
   function breakEven(res, ctx) {
     if (res.contrib <= 0) return { units: null, why: 'loss' };
     var monthly = ctx.fixed;
-    var units = Math.max(1, Math.ceil(monthly / res.contrib));
-    var out = { units: units, why: monthly > 0 ? 'ok' : 'none' };
-    // 조건부 플랫폼 이용료(쿠팡)로 생기는 적자 구간을 계산해 둔다
+    var first = Math.max(1, Math.ceil(monthly / res.contrib));   // 플랫폼 이용료가 붙지 않는다고 볼 때의 손익분기
+    var out = { units: first, why: res.fixed > 0 ? 'ok' : 'none' };
     if (res.ch.need && ctx.price > 0) {
-      var start = Math.ceil(res.ch.need / ctx.price);
-      var fixedFee = res.ch.fixedAt(start, ctx.price);
-      if (fixedFee > 0) {
-        var recover = Math.ceil((monthly + fixedFee) / res.contrib);
-        if (recover > start && start > units) {
-          out.gap = [start, recover - 1];
+      var thresholdUnits = Math.ceil(res.ch.need / ctx.price);
+      var fee = res.ch.fixedAt(thresholdUnits, ctx.price);
+      if (fee > 0 && thresholdUnits > first) {
+        var recover = Math.ceil((monthly + fee) / res.contrib);
+        if (recover > thresholdUnits) {
+          out.gap = [thresholdUnits, recover - 1];
           out.recover = recover;
+          out.first = first;
         }
+      }
+      if (res.platformFixed > 0) {
+        out.units = Math.max(first, Math.ceil((monthly + res.platformFixed) / res.contrib));
       }
     }
     return out;
@@ -482,7 +485,7 @@
       if (be.why === 'loss') cell = '<span class="down">달성 불가(건당 적자)</span>';
       else if (be.why === 'none') cell = '고정비 없음';
       else cell = '<span class="up">' + won(be.units) + '건</span>';
-      if (be.gap) cell += '<br><span class="micro">이용료가 붙는 ' + won(be.gap[0]) + '~' + won(be.gap[1]) + '건은 적자, ' + won(be.recover) + '건부터 흑자</span>';
+      if (be.gap) cell = '<span class="up">' + won(be.recover) + '건 이상</span><br><span class="micro">' + won(be.first) + '~' + won(be.gap[0] - 1) + '건은 이용료 미부과로 흑자, ' + won(be.gap[0]) + '~' + won(be.gap[1]) + '건은 적자</span>';
       return '<tr><td class="ch">' + esc(r.ch.name) + '</td>' +
         '<td' + (r.contrib > 0 ? '' : ' class="down"') + '>' + won(r.contrib) + '원</td>' +
         '<td>' + won(r.fixed) + '원</td>' +
