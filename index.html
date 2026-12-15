@@ -18,7 +18,7 @@
 <meta name="twitter:description" content="쿠팡·스마트스토어·11번가·배민·쿠팡이츠 실수령액 비교. 무료, 설치·가입 없음.">
 <meta name="theme-color" content="#0f3d2e">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/app.css?v=20261215i">
+<link rel="stylesheet" href="assets/app.css?v=20261215j">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,12 +41,12 @@
 <header class="top no-print">
   <div class="wrap top-in">
     <a class="brand" href="./" aria-label="seller 홈">
-      <svg class="mark" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false">
-        <defs><linearGradient id="slrMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B7E58"/><stop offset="1" stop-color="#0B3527"/></linearGradient></defs>
+      <svg class="mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="slrMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B7E58"/><stop offset="1" stop-color="#08251B"/></linearGradient></defs>
         <rect width="40" height="40" rx="11" fill="url(#slrMark)"/>
-        <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="10.5" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.2"/>
-        <path d="M20.4 9.4h7.6a2.2 2.2 0 0 1 2.2 2.2v7.6a2.2 2.2 0 0 1-.64 1.56L19.9 30.4a2.2 2.2 0 0 1-3.1 0l-6.6-6.6a2.2 2.2 0 0 1 0-3.1l9.6-9.7a2.2 2.2 0 0 1 1.6-.6Z" fill="none" stroke="#E7F5EC" stroke-width="2.1" stroke-linejoin="round"/>
-        <circle cx="25.2" cy="14.8" r="1.9" fill="#E7F5EC"/>
+        <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="10.5" fill="none" stroke="#C6F26E" stroke-opacity=".3" stroke-width="1.2"/>
+        <path d="M20.4 9.4h7.6a2.2 2.2 0 0 1 2.2 2.2v7.6a2.2 2.2 0 0 1-.64 1.56L19.9 30.4a2.2 2.2 0 0 1-3.1 0l-6.6-6.6a2.2 2.2 0 0 1 0-3.1l9.6-9.7a2.2 2.2 0 0 1 1.6-.6Z" fill="none" stroke="#E9F7DD" stroke-width="2.1" stroke-linejoin="round"/>
+        <circle cx="25.2" cy="14.8" r="1.9" fill="#E9F7DD"/>
       </svg>
       <span class="brand-txt"><span class="word">seller<em>.</em></span><span class="brand-sub">수수료 계산기</span></span>
     </a>
@@ -57,23 +57,29 @@
       <a href="#fees">요율 출처</a>
       <a href="#basis">계산 기준</a>
     </nav>
-    <button class="btn ghost sm no-print" id="btnPrint" type="button">인쇄 · PDF</button>
+    <div class="top-tools">
+      <span class="trust"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.8 12.8 4v4c0 3-2 5.3-4.8 6-2.8-.7-4.8-3-4.8-6V4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>서버 전송 0</span>
+      <button class="btn primary no-print" id="btnPrint" type="button">인쇄 · PDF</button>
+    </div>
   </div>
 </header>
 
 <main>
-  <section class="hero">
+  <section class="hero no-print">
     <div class="wrap hero-wrap">
       <div class="hero-in">
-        <p class="kicker"><span class="dot" aria-hidden="true"></span>국내 셀러 · 배달 사장님용</p>
+        <p class="kicker"><i aria-hidden="true"></i>국내 셀러 · 배달 사장님용</p>
         <h1>같은 물건, 어디서 팔면<br><span class="hl">얼마 남을까</span></h1>
-        <p class="sub">판매가와 원가만 넣으면 쿠팡·스마트스토어·11번가·배민·쿠팡이츠에서 손에 남는 돈이 나옵니다. 수수료는 각 사가 공개한 요율(11번가는 직접 입력)로 계산하고, 부가세·소득세는 빼지 않은 세전 금액입니다.</p>
+        <p class="sub">판매가와 원가만 넣으면 쿠팡·스마트스토어·11번가·배민·쿠팡이츠에서 손에 남는 돈이 나옵니다. 수수료는 각 사가 공개한 요율(11번가는 직접 입력)로 계산하고, <b>부가세·소득세는 빼지 않은 세전 금액</b>입니다.</p>
         <ul class="hero-chips" aria-label="이 도구의 조건">
-          <li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>8개 채널 한 번에 비교</li>
-          <li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>각 사 공식 요율만</li>
-          <li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>회원가입·설치 없음</li>
-          <li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>서버 전송 0</li>
+          <li><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>8개 채널 한 번에 비교</li>
+          <li><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>각 사 공식 요율만</li>
+          <li><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>회원가입·설치 없음</li>
         </ul>
+        <div class="hero-actions">
+          <a class="btn primary" href="#calc">내 실수령액 계산</a>
+          <a class="btn ghost" href="#fees" style="color:#CBDDD2">요율 출처 보기</a>
+        </div>
         <p class="stamp">요율 확인일 <b>2026년 12월 15일</b> · 부가세 포함/별도 표기까지 반영 · 원 단위 반올림</p>
       </div>
 
@@ -85,22 +91,22 @@
           </div>
           <ul class="hv-list">
             <li class="is-best">
-              <span class="hv-name"><span>스마트스토어<b class="hv-best">최고</b></span><em>일반 3.630%</em></span>
+              <span class="hv-name"><span>스마트스토어<b class="hv-best">최고</b></span><em>Npay 일반 3.630% + 판매 3%</em></span>
               <span class="hv-amt">16,011<small>원</small></span>
               <span class="hv-bar"><i style="width:100%"></i></span>
             </li>
             <li>
-              <span class="hv-name">쿠팡<em>생활용품 7.8%</em></span>
+              <span class="hv-name"><span>쿠팡</span><em>생활용품 7.8% · 부가세 별도</em></span>
               <span class="hv-amt">14,876<small>원</small></span>
               <span class="hv-bar"><i style="width:93%"></i></span>
             </li>
             <li>
-              <span class="hv-name">11번가<em>직접 입력 13%</em></span>
+              <span class="hv-name"><span>11번가</span><em>직접 입력 13% · 확인 전</em></span>
               <span class="hv-amt">14,100<small>원</small></span>
               <span class="hv-bar"><i style="width:88%"></i></span>
             </li>
             <li>
-              <span class="hv-name">배민배달<em>1구간 · 배달비 포함</em></span>
+              <span class="hv-name"><span>배민배달</span><em>1구간 · 배달비 포함</em></span>
               <span class="hv-amt">10,696<small>원</small></span>
               <span class="hv-bar"><i style="width:67%"></i></span>
             </li>
@@ -108,7 +114,9 @@
           <p class="hv-foot">원가·수수료·고정비를 빼고 남는 <b>세전 예상 이익</b></p>
         </div>
       </aside>
+    </div>
 
+    <div class="wrap" style="padding:0">
       <dl class="hero-stats">
         <div><dt>비교 채널</dt><dd>8<small>개</small></dd></div>
         <div><dt>입력 칸</dt><dd>3<small>칸</small></dd></div>
@@ -118,28 +126,37 @@
     </div>
   </section>
 
-  <section class="calc" id="calc">
-    <div class="wrap grid">
-      <form class="panel inputs" id="calcForm" autocomplete="off" novalidate>
-        <h2 class="panel-t">1. 숫자 세 칸</h2>
+  <section class="calc no-print" id="calc">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-eyebrow">워크스페이스</p>
+          <h2>내 숫자 넣기</h2>
+          <p>세 칸이면 끝납니다. 배송비·등급·구간 같은 조건은 ‘조건 더 넣기’를 펼치면 반영됩니다.</p>
+        </div>
+        <span class="sec-badge">입력값은 이 브라우저 안에서만 계산</span>
+      </div>
 
-        <label class="fld">
-          <span class="lb">판매가 <span class="tag">고객이 내는 상품 금액</span></span>
-          <span class="money"><input id="price" inputmode="numeric" value="30000" data-money><i>원</i></span>
-          <small class="hint">배송비는 아래 ‘조건 더 넣기’에서 따로 넣습니다.</small>
-        </label>
+      <form class="control" id="calcForm" autocomplete="off" novalidate>
+        <div class="control-grid">
+          <label class="fld">
+            <span class="lb">판매가 <span class="tag">고객이 내는 상품 금액</span></span>
+            <span class="money"><input id="price" inputmode="numeric" value="30,000" data-money><i>원</i></span>
+            <small class="hint">배송비는 아래 ‘조건 더 넣기’에서 따로 넣습니다.</small>
+          </label>
 
-        <label class="fld">
-          <span class="lb">상품 원가 <span class="tag">매입가·제조원가</span></span>
-          <span class="money"><input id="cost" inputmode="numeric" value="12000" data-money><i>원</i></span>
-          <small class="hint">포장비·택배비처럼 판매 때마다 나가는 돈도 여기에 넣으면 정확해집니다.</small>
-        </label>
+          <label class="fld">
+            <span class="lb">상품 원가 <span class="tag">매입가·제조원가</span></span>
+            <span class="money"><input id="cost" inputmode="numeric" value="12,000" data-money><i>원</i></span>
+            <small class="hint">포장비·택배비처럼 판매 때마다 나가는 돈도 여기에.</small>
+          </label>
 
-        <label class="fld">
-          <span class="lb">쿠팡 카테고리</span>
-          <select id="coupgCat"></select>
-          <small class="hint">여기 값은 대분류 기본 요율입니다. 소분류는 더 낮거나 높습니다(예: 모니터 4.5%, 수납·청소·공구 10.8%). 내 상품 요율은 Wing 상품 등록 화면에서 확인하세요.</small>
-        </label>
+          <label class="fld">
+            <span class="lb">쿠팡 카테고리 <span class="tag">대분류 기본 요율</span></span>
+            <select id="coupgCat"></select>
+            <small class="hint">소분류는 더 낮거나 높습니다(예: 모니터 4.5%, 수납·청소·공구 10.8%). 내 상품 요율은 Wing 상품 등록 화면에서 확인하세요.</small>
+          </label>
+        </div>
 
         <details class="adv" id="adv">
           <summary>조건 더 넣기 <span class="mini">배송비 · 등급 · 구간 · 고정비</span></summary>
@@ -194,18 +211,18 @@
 
             <label class="fld">
               <span class="lb">배민배달 사장님 부담 배달비 <span class="tag">부가세 별도</span></span>
-              <span class="money"><input id="dfeeBaemin" inputmode="numeric" value="3400"><i>원</i></span>
+              <span class="money"><input id="dfeeBaemin" inputmode="numeric" value="3,400"><i>원</i></span>
               <small class="hint">구간별 1,900~3,400원(지역 할인 전). 부가세 별도 금액이라 계산할 때 10%를 더합니다.</small>
             </label>
 
             <label class="fld">
               <span class="lb">쿠팡이츠 사장님 부담 배달비 <span class="tag">부가세 별도</span></span>
-              <span class="money"><input id="dfeeEats" inputmode="numeric" value="3400"><i>원</i></span>
+              <span class="money"><input id="dfeeEats" inputmode="numeric" value="3,400"><i>원</i></span>
             </label>
 
             <label class="fld">
               <span class="lb">가게배달 대행료 <span class="tag">가정값 · 직접 배달이면 0</span></span>
-              <span class="money"><input id="agent" inputmode="numeric" value="3000"><i>원</i></span>
+              <span class="money"><input id="agent" inputmode="numeric" value="3,000"><i>원</i></span>
             </label>
 
             <label class="fld">
@@ -249,34 +266,42 @@
         <p class="privacy">입력한 값은 이 브라우저 안에서만 계산됩니다. 서버 전송·저장·쿠키가 없습니다.</p>
       </form>
 
-      <aside class="panel result" aria-label="한 줄 요약">
-        <h2 class="panel-t">2. 한 줄 요약</h2>
+      <div class="res-band">
+        <div class="res-band-top">
+          <span class="lb">한 줄 요약</span>
+          <span class="sec-badge" style="background:rgba(198,242,110,.14);border-color:rgba(198,242,110,.4);color:#D6F3B9">예상 판매이익 · 세전</span>
+        </div>
         <div id="verdict" class="verdict" aria-live="polite"></div>
         <dl class="calc-list" id="quick"></dl>
-        <p class="fine" id="quickNote"></p>
-      </aside>
+        <p class="fine" id="quickNote" style="color:#8CA398;margin-top:8px"></p>
+      </div>
     </div>
   </section>
 
-  <section class="out" id="results">
+  <section class="out no-print" id="results">
     <div class="wrap">
       <h2 class="sec-t">온라인 마켓 <span class="sec-s">상품 1건을 팔았을 때 · 카드 숫자는 원가·수수료·고정비를 빼고 남는 예상 이익(세전)</span></h2>
       <p class="sec-note">카드의 숫자는 부가세·소득세를 빼지 않은 세전 예상 이익입니다. 정산 통장에 들어오는 금액과는 다릅니다.</p>
       <div class="cards" id="cardsMarket"></div>
 
-      <h2 class="sec-t">배달 · 포장 <span class="sec-s">주문 1건을 받았을 때 · 배달비와 결제정산수수료까지 빼고 남는 예상 이익</span></h2>
-      <p class="sec-note">카드의 숫자는 부가세·소득세를 빼지 않은 세전 예상 이익입니다. 배달앱은 배달비를 사장님이 부담하고, 고객이 내는 배달팁은 매출에 잡히지 않습니다. 그래서 마켓과 같은 기준으로 줄을 세우지 않고 따로 보여 줍니다.</p>
+      <h2 class="sec-t" style="margin-top:34px">배달 · 포장 <span class="sec-s">주문 1건을 받았을 때 · 배달비와 결제정산수수료까지 빼고 남는 예상 이익</span></h2>
+      <p class="sec-note">배달앱은 배달비를 사장님이 부담하고, 고객이 내는 배달팁은 매출에 잡히지 않습니다. 그래서 마켓과 같은 기준으로 줄을 세우지 않고 따로 보여 줍니다.</p>
       <div class="cards" id="cardsDelivery"></div>
     </div>
   </section>
 
-  <section class="target" id="target">
+  <section class="target no-print" id="target">
     <div class="wrap narrow">
-      <h2 class="sec-t">목표 실수령액 역산 <span class="sec-s">손에 이만큼 남기려면 얼마에 팔아야 하나</span></h2>
+      <div class="sec-head">
+        <div>
+          <p class="sec-eyebrow">거꾸로 계산</p>
+          <h2>목표 실수령액 역산 <span class="sec-s">손에 이만큼 남기려면 얼마에 팔아야 하나</span></h2>
+        </div>
+      </div>
       <div class="target-box">
         <label class="fld inline">
           <span class="lb">원가를 빼고 손에 남기고 싶은 금액</span>
-          <span class="money"><input id="goal" inputmode="numeric" value="5000" data-money><i>원</i></span>
+          <span class="money"><input id="goal" inputmode="numeric" value="5,000" data-money><i>원</i></span>
         </label>
         <p class="fine">필요한 판매가를 100원 단위로 올려 계산합니다. 배송비·배달비·고정비는 위에서 넣은 값을 그대로 씁니다.</p>
       </div>
@@ -290,9 +315,14 @@
     </div>
   </section>
 
-  <section class="be" id="breakeven">
+  <section class="be no-print" id="breakeven">
     <div class="wrap narrow">
-      <h2 class="sec-t">손익분기 <span class="sec-s">고정비를 건지려면 몇 건을 팔아야 하나</span></h2>
+      <div class="sec-head">
+        <div>
+          <p class="sec-eyebrow">고정비 회수</p>
+          <h2>손익분기 <span class="sec-s">고정비를 건지려면 몇 건을 팔아야 하나</span></h2>
+        </div>
+      </div>
       <div class="table-wrap scrollable" aria-live="polite">
         <table class="tbl" id="beTbl">
           <thead><tr><th scope="col">채널</th><th scope="col">건당 남는 돈</th><th scope="col">월 고정비 합계</th><th scope="col">손익분기</th></tr></thead>
@@ -300,13 +330,18 @@
         </table>
       </div>
       <p class="scroll-hint">표는 옆으로 밀어서 볼 수 있습니다.</p>
-      <p class="fine" id="beNote"></p>
+      <p class="fine" id="beNote" style="margin-top:10px"></p>
     </div>
   </section>
 
-  <section class="fees" id="fees">
+  <section class="fees no-print" id="fees">
     <div class="wrap">
-      <h2 class="sec-t">요율 출처 <span class="sec-s">2026-12-15 확인 · 각 사 공식 안내</span></h2>
+      <div class="sec-head">
+        <div>
+          <p class="sec-eyebrow">출처</p>
+          <h2>요율 출처 <span class="sec-s">2026-12-15 확인 · 각 사 공식 안내</span></h2>
+        </div>
+      </div>
       <div class="table-wrap scrollable">
         <table class="tbl src" id="srcTbl">
           <thead><tr><th scope="col">플랫폼</th><th scope="col">항목</th><th scope="col">공개 요율</th><th scope="col">부가세</th><th scope="col">출처</th><th scope="col">확인일</th></tr></thead>
@@ -314,13 +349,13 @@
         </table>
       </div>
       <p class="scroll-hint">표는 옆으로 밀어서 볼 수 있습니다.</p>
-      <p class="fine">요율은 각 사가 공개한 안내를 그대로 옮겼습니다. 카테고리·등급·구간에 따라 달라지고 예고 없이 바뀔 수 있으니, 판매가를 정하기 전에 판매자센터에서 내 계약 요율과 정산 내역을 확인하세요.</p>
+      <p class="fine" style="margin-top:10px">요율은 각 사가 공개한 안내를 그대로 옮겼습니다. 카테고리·등급·구간에 따라 달라지고 예고 없이 바뀔 수 있으니, 판매가를 정하기 전에 판매자센터에서 내 계약 요율과 정산 내역을 확인하세요.</p>
     </div>
   </section>
 
   <section class="basis" id="basis">
     <div class="wrap narrow">
-      <h2 class="sec-t">계산 기준과 한계</h2>
+      <div class="sec-head"><div><p class="sec-eyebrow">한계</p><h2>계산 기준과 한계</h2></div></div>
       <ol class="steps">
         <li><b>이 계산에 들어가는 것</b> — 플랫폼 수수료(부가세 포함 실차감 기준), 배민 결제정산수수료, 쿠팡이츠 결제대행수수료, 판매자 부담 배달비·대행료, 상품 원가, 플랫폼 고정 이용료(조건 충족 시), 사용자가 넣은 월 고정비.</li>
         <li><b>카드의 숫자는 ‘예상 판매이익(세전)’입니다</b> — 정산 통장에 들어오는 금액이 아니라, 정산금에서 원가와 고정비까지 뺀 뒤 손에 남는 돈입니다. 부가세 신고·소득세는 빠져 있습니다.</li>
@@ -350,9 +385,9 @@
   <div class="wrap foot-in">
     <div class="foot-head">
       <a class="labs" href="https://pickteller.com/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" class="labs-mark">
-          <rect width="32" height="32" rx="9" fill="#ffffff" fill-opacity=".08"/>
-          <path d="M10 22V10h7.2a4 4 0 0 1 0 8H13" fill="none" stroke="#E7F5EC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" class="labs-mark">
+          <rect width="32" height="32" rx="9" fill="#ffffff" fill-opacity=".07"/>
+          <path d="M10 22V10h7.2a4 4 0 0 1 0 8H13" fill="none" stroke="#C6F26E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span><b>Pickteller Labs</b><i>작은 회사를 위한 계산 도구를 만듭니다</i></span>
       </a>
@@ -387,6 +422,6 @@
   </div>
 </footer>
 
-<script src="assets/app.js?v=20261215h"></script>
+<script src="assets/app.js?v=20261215j"></script>
 </body>
 </html>
